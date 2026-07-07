@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($bytes = [System.IO.File]::ReadAllBytes\\(\"D:\\\\java-idea\\\\demo\\\\src\\\\main\\\\resources\\\\要求.jpg\"\\); Write-Host \\(\"First 4 bytes: \" + [System.BitConverter]::ToString\\($bytes[0..3]\\)\\); Write-Host \\(\"File size: \" + $bytes.Length\\))",
+      "PowerShell(Add-Type -AssemblyName System.Drawing; $img = [System.Drawing.Image]::FromFile\\(\"D:\\\\java-idea\\\\demo\\\\requirement.jpg\"\\); Write-Host \\(\"Width: \" + $img.Width + \", Height: \" + $img.Height\\); $img.Dispose\\(\\))",
+      "PowerShell(Add-Type -AssemblyName System.Drawing; $img = [System.Drawing.Image]::FromFile\\(\"D:\\\\java-idea\\\\demo\\\\requirement.jpg\"\\); $img.Save\\(\"D:\\\\java-idea\\\\demo\\\\requirement.png\", [System.Drawing.Imaging.ImageFormat]::Png\\); $img.Dispose\\(\\); Write-Host \"Converted to PNG\")",
+      "PowerShell(New-Item *)",
+      "PowerShell(Write-Host \"=== 后端 JAR ===\"; Get-ChildItem D:\\\\java-idea\\\\demo\\\\target\\\\demo-0.0.1-SNAPSHOT.jar | Select-Object Name, @{N='Size\\(MB\\)';E={[math]::Round\\($_.Length/1MB,2\\)}}; Write-Host \"\"; Write-Host \"=== 前端 dist ===\"; Get-ChildItem D:\\\\java-idea\\\\demo\\\\frontend\\\\dist -Recurse -File | Measure-Object | Select-Object Count)",
+      "PowerShell(Get-Item D:\\\\java-idea\\\\demo\\\\target\\\\demo-0.0.1-SNAPSHOT.jar | ForEach-Object { \"JAR: \" + $_.Name + \" \\(\" + [math]::Round\\($_.Length/1MB, 2\\) + \" MB\\)\" }; \\(Get-ChildItem D:\\\\java-idea\\\\demo\\\\frontend\\\\dist -Recurse -File\\).Count.ToString\\(\\) + \" files in frontend/dist\")",
+      "WebSearch",
+      "WebFetch(domain:images.unsplash.com)",
+      "PowerShell(try { $word = New-Object -ComObject Word.Application; Write-Host \"Word已安装,版本:\" $word.Version; $word.Quit\\(\\) } catch { Write-Host \"Word未安装\" })",
+      "PowerShell(powershell -ExecutionPolicy Bypass -File \"D:\\\\java-idea\\\\demo\\\\generate_report.ps1\")"
+    ]
+  }
+}
